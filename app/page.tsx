@@ -10,6 +10,7 @@ import Contact from "@/components/sections/contact";
 import Education from "@/components/sections/education";
 import Experience from "@/components/sections/experience";
 import Hero from "@/components/sections/hero";
+import Project from "@/components/sections/project";
 import Services from "@/components/sections/services";
 import Skills from "@/components/sections/skills";
 import Stats from "@/components/sections/stats";
@@ -48,6 +49,7 @@ export default function Home() {
         <Stats lang={lang} />
         <Services lang={lang} />
         <Experience lang={lang} />
+        <Project lang={lang} />
         <Clients lang={lang} />
         <Skills lang={lang} />
         <Education lang={lang} />

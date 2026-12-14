@@ -1,6 +1,6 @@
 import React from "react";
 import type { IconType } from "react-icons";
-import { FaAws, FaCode, FaInfinity, FaPhp } from "react-icons/fa";
+import { FaCode, FaCogs, FaInfinity, FaPhp, FaProjectDiagram, FaServer, FaShieldAlt, FaUserLock } from "react-icons/fa";
 import { SiAzuredevops, SiMysql, SiNextdotjs, SiPostgresql, SiPostman, SiPowerapps, SiPowerautomate, SiSwagger, SiTailwindcss, SiTypescript, SiVisualbasic, SiVisualstudio } from "react-icons/si";
 import { GearsIllustration } from "@/components/ui/illustrations";
 import Section from "@/components/ui/section";
@@ -15,7 +15,11 @@ const icons: Record<string, IconType> = {
   Tailwind: SiTailwindcss,
   PostgreSQL: SiPostgresql,
   MySQL: SiMysql,
-  AWS: FaAws,
+  "Access authentication": FaUserLock,
+  "Software security": FaShieldAlt,
+  n8n: FaProjectDiagram,
+  Make: FaCogs,
+  "Azure and AWS servers": FaServer,
   "Azure DevOps Server": SiAzuredevops,
   "Power Automate": SiPowerautomate,
   "Power Apps": SiPowerapps,

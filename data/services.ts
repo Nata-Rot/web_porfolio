@@ -16,15 +16,19 @@ export const services: { title: Text; text: Text }[] = [
     text: { es: "Sistemas completos, del diseño de la interfaz al backend, fáciles de probar y mantener.", en: "Complete systems, from interface design to backend, easy to test and maintain." },
   },
   {
-    title: { es: "Integración de APIs", en: "API integration" },
-    text: { es: "Conecto tus sistemas y servicios para que intercambien datos entre ellos.", en: "I connect your systems and services so they can exchange data." },
+    title: { es: "Seguridad y autenticación", en: "Security and authentication" },
+    text: { es: "Inicio de sesión seguro y protección de la información, para que solo entren las personas autorizadas.", en: "Secure sign-in and data protection, so only authorized people get in." },
+  },
+  {
+    title: { es: "Integración de sistemas", en: "System integration" },
+    text: { es: "Automatizo la conexión entre tus aplicaciones internas y externas con APIs, n8n y Make, sin copiar datos a mano.", en: "I automate the connection between your internal and external apps with APIs, n8n, and Make, with no manual copying." },
   },
   {
     title: { es: "IA y automatización", en: "AI and automation" },
     text: { es: "Flujos que reducen tareas manuales y repetitivas y mejoran la eficiencia del equipo.", en: "Workflows that cut manual, repetitive tasks and improve team efficiency." },
   },
   {
-    title: { es: "Nube y datos", en: "Cloud and data" },
-    text: { es: "Bases de datos ordenadas según tu negocio, y despliegue y monitoreo en la nube.", en: "Databases modeled around your business, plus cloud deployment and monitoring." },
+    title: { es: "Servidores y datos", en: "Servers and data" },
+    text: { es: "Administro tus servidores en Azure y AWS, y organizo tus bases de datos según tu negocio.", en: "I manage your Azure and AWS servers and organize your databases around your business." },
   },
 ];

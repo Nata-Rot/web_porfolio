@@ -48,7 +48,7 @@ export default function Navbar({ lang, toggleLang }: NavbarProps) {
         </a>
 
         <div className="flex items-center gap-1">
-          <nav aria-label={t.nav} className="mr-3 hidden gap-1 md:flex">
+          <nav aria-label={t.nav} className="mr-3 hidden gap-1 lg:flex">
             {itemsNavbar.map((item) => (
               <a
                 key={item.link}
@@ -69,14 +69,14 @@ export default function Navbar({ lang, toggleLang }: NavbarProps) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(!open)}
-            className={`${buttonClass} md:hidden`}
+            className={`${buttonClass} lg:hidden`}
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      <nav id="mobile-menu" aria-label={t.menu} hidden={!open} className="border-t border-line md:hidden">
+      <nav id="mobile-menu" aria-label={t.menu} hidden={!open} className="border-t border-line lg:hidden">
         <div className="px-6 py-2">
           {itemsNavbar.map((item) => (
             <a key={item.link} href={item.link} onClick={() => setOpen(false)} className="block py-3 text-lg font-semibold">

@@ -22,7 +22,7 @@ export const profile = {
     summary: [
       "Más de 6 años de experiencia diseñando e implementando soluciones tecnológicas escalables para el sector financiero y empresarial.",
       "Especializada en el desarrollo de sistemas backend y frontend bajo Clean Architecture y arquitectura hexagonal, aplicando principios SOLID para construir software desacoplado, testeable y fácil de mantener a largo plazo. Trabajo de extremo a extremo: desde la interfaz y las APIs hasta la base de datos y la infraestructura en la nube.",
-      "Mi enfoque combina desarrollo de software tradicional con automatización de procesos e IA/RPA, buscando siempre reducir tareas manuales y mejorar la eficiencia operativa de los equipos con los que trabajo. Trabajo bajo metodologías ágiles (Scrum), con control de versiones en Git y flujos de CI/CD.",
+      "Mi enfoque combina desarrollo de software tradicional con automatización de procesos e IA/RPA, buscando siempre reducir tareas manuales y mejorar la eficiencia operativa de los equipos con los que trabajo. Incorporo seguridad y autenticación de accesos en el software, automatizo integraciones entre aplicaciones internas y externas con APIs, n8n y Make, y administro servidores en Azure y AWS. Trabajo bajo metodologías ágiles (Scrum), con control de versiones en Git y flujos de CI/CD.",
     ],
   },
   en: {
@@ -30,7 +30,7 @@ export const profile = {
     summary: [
       "Over 6 years of experience designing and implementing scalable technology solutions for the financial and business sectors.",
       "Specialized in building backend and frontend systems with Clean Architecture and hexagonal architecture, applying SOLID principles to create software that is decoupled, testable, and easy to maintain over the long term. I work end to end, from the interface and APIs to the database and cloud infrastructure.",
-      "My approach combines traditional software development with process automation and AI/RPA, always aiming to reduce manual tasks and improve the operational efficiency of the teams I work with. I work with agile methodologies (Scrum), Git version control, and CI/CD workflows.",
+      "My approach combines traditional software development with process automation and AI/RPA, always aiming to reduce manual tasks and improve the operational efficiency of the teams I work with. I build security and access authentication into software, automate integrations between internal and external applications with APIs, n8n, and Make, and manage Azure and AWS servers. I work with agile methodologies (Scrum), Git version control, and CI/CD workflows.",
     ],
   },
 };

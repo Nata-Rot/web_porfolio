@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import React from "react";
 import { Document, Font, Image, Link, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
-import { contact, headings, jobs, languages, profile, schools, skillGroups, type Lang, type Palette } from "@/data";
+import { contact, headings, jobs, languages, profile, project, schools, skillGroups, type Lang, type Palette } from "@/data";
 import { formatPeriod } from "@/lib/dates";
 
 // No partir palabras con guion: los lectores automáticos de hojas de vida las leerían mal.
@@ -15,12 +15,12 @@ const photo = { data: readFileSync(path.join(process.cwd(), "public", "natali-pa
 function createStyles({ pastel, line, accent, ink }: Palette) {
   const bold = "Helvetica-Bold";
   return StyleSheet.create({
-    page: { paddingVertical: 26, paddingHorizontal: 36, fontFamily: "Helvetica", fontSize: 9, lineHeight: 1.35, color: ink },
-    header: { flexDirection: "row", alignItems: "center", gap: 16, backgroundColor: pastel, borderRadius: 30, paddingVertical: 12, paddingHorizontal: 22 },
-    photo: { width: 72, height: 72, borderRadius: 36 },
+    page: { paddingVertical: 24, paddingHorizontal: 36, fontFamily: "Helvetica", fontSize: 9, lineHeight: 1.35, color: ink },
+    header: { flexDirection: "row", alignItems: "center", gap: 16, backgroundColor: pastel, borderRadius: 30, paddingVertical: 10, paddingHorizontal: 22 },
+    photo: { width: 62, height: 62, borderRadius: 31 },
     name: { fontFamily: bold, fontSize: 24, lineHeight: 1.15 },
     role: { fontFamily: bold, fontSize: 9.5, color: accent, marginTop: 3 },
-    heading: { fontFamily: bold, fontSize: 11, backgroundColor: pastel, borderRadius: 11, paddingVertical: 3.5, paddingHorizontal: 12, marginTop: 9, marginBottom: 4, alignSelf: "flex-start" },
+    heading: { fontFamily: bold, fontSize: 11, backgroundColor: pastel, borderRadius: 11, paddingVertical: 3.5, paddingHorizontal: 12, marginTop: 7, marginBottom: 4, alignSelf: "flex-start" },
     card: { borderWidth: 1, borderColor: line, borderRadius: 12, paddingVertical: 6, paddingHorizontal: 12, marginBottom: 5 },
     row: { flexDirection: "row", justifyContent: "space-between", gap: 12 },
     tableRow: { flexDirection: "row", gap: 12, marginVertical: 1.5 },
@@ -119,6 +119,17 @@ export default function CvDocument({ lang, palette }: { lang: Lang; palette: Pal
             </View>
           </View>
         ))}
+
+        <View wrap={false}>
+          <Text style={s.heading}>{t.project}</Text>
+          <View style={s.card}>
+            <View style={s.row}>
+              <Text style={s.bold}>{project.name}</Text>
+              <Link src={project.url} style={[s.accent, { textDecoration: "none" }]}>{new URL(project.url).hostname}</Link>
+            </View>
+            <Text>{project.text[lang]}</Text>
+          </View>
+        </View>
 
         <View wrap={false}>
           <Text style={s.heading}>{t.education}</Text>

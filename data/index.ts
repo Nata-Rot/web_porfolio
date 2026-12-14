@@ -7,5 +7,6 @@ export * from "./labels";
 export * from "./navigation";
 export * from "./palettes";
 export * from "./profile";
+export * from "./project";
 export * from "./services";
 export * from "./skills";

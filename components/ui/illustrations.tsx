@@ -129,7 +129,22 @@ export function BrowserIllustration() {
   );
 }
 
-// Las cuatro siguientes van sobre fondo "hero", por eso usan "field" para las piezas claras.
+export function MountainIllustration() {
+  return (
+    <Svg>
+      <circle cx="92" cy="28" r="13" className="a-pop fill-brand" />
+      <path d="M8 102 48 34q5-7 10 0l40 68z" className="fill-hero stroke-accent" strokeWidth="3" strokeLinejoin="round" />
+      <path d="m37 53 16-26 16 26-8 7-8-7-8 7z" className="fill-accent" />
+      <path d="M58 102 82 66q4-5 8 0l24 36z" className="fill-brand stroke-accent" strokeWidth="3" strokeLinejoin="round" />
+      <g className="a-bob">
+        <path d="M53 28V6" className="stroke-accent" strokeWidth="3" strokeLinecap="round" />
+        <path d="m54 6 18 6-18 7z" className="fill-accent" />
+      </g>
+    </Svg>
+  );
+}
+
+// Las cinco siguientes van sobre fondo "hero", por eso usan "field" para las piezas claras.
 
 export function StackIllustration() {
   return (
@@ -147,6 +162,24 @@ export function StackIllustration() {
         <circle cx="37" cy="89.5" r="3" className="a-blink fill-field" />
         <circle cx="37" cy="107.5" r="3" className="a-blink fill-field" style={delay(-1.5)} />
         <path d="M50 89.5h32M50 107.5h32" className="stroke-field" strokeWidth="3" strokeLinecap="round" />
+      </g>
+    </Svg>
+  );
+}
+
+export function SecurityIllustration() {
+  return (
+    <Svg>
+      <g className="a-bob">
+        <path d="M60 8 102 23v33c0 27-18 45-42 56-24-11-42-29-42-56V23z" className="fill-field stroke-accent" strokeWidth="3" strokeLinejoin="round" />
+        <path d="M46 56V44a14 14 0 0 1 28 0v12" fill="none" className="stroke-accent" strokeWidth="6" strokeLinecap="round" />
+        <rect x="37" y="54" width="46" height="34" rx="10" className="fill-accent" />
+        <circle cx="60" cy="68" r="5" className="fill-field" />
+        <path d="M60 70v9" className="stroke-field" strokeWidth="4" strokeLinecap="round" />
+      </g>
+      <g className="a-pop">
+        <circle cx="99" cy="91" r="14" className="fill-brand" />
+        <path d="m92.5 91.5 4.5 4.5 8.5-9" fill="none" className="stroke-page" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </Svg>
   );
