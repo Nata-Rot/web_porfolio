@@ -1,0 +1,332 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Temas pastel. Lavanda es el predeterminado. Los PDF usan los colores de data/palettes.ts */
+:root {
+  color-scheme: light;
+  --page: #faf8ff;
+  --surface: #eee8fb;
+  --ink: #2b2440;
+  --muted: #615a78;
+  --line: #d9cff0;
+  --accent: #6245a8;
+  --hero: #ddd2f7;
+  --brand: #b9a3ec;
+  --field: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #17141f;
+  --surface: #262033;
+  --ink: #f1edfa;
+  --muted: #b8afcd;
+  --line: #3b3350;
+  --accent: #cbb8f5;
+  --hero: #2e2642;
+  --brand: #b9a3ec;
+  --field: #1d1928;
+}
+
+[data-palette="mint"] {
+  --page: #f6fcf9;
+  --surface: #def3e9;
+  --ink: #17332a;
+  --muted: #4b665b;
+  --line: #c0e2d2;
+  --accent: #1f6b4f;
+  --hero: #c9eedd;
+  --brand: #8fd6b7;
+  --field: #ffffff;
+}
+
+.dark[data-palette="mint"] {
+  --page: #101a16;
+  --surface: #1b2b24;
+  --ink: #eaf6f0;
+  --muted: #a7c0b4;
+  --line: #2d4439;
+  --accent: #a5e3c8;
+  --hero: #1f3a2f;
+  --brand: #8fd6b7;
+  --field: #15211c;
+}
+
+[data-palette="peach"] {
+  --page: #fffaf6;
+  --surface: #fdeadd;
+  --ink: #3d261a;
+  --muted: #755a4b;
+  --line: #f3d3be;
+  --accent: #9c4a1d;
+  --hero: #ffdcc6;
+  --brand: #fbb490;
+  --field: #ffffff;
+}
+
+.dark[data-palette="peach"] {
+  --page: #1d1512;
+  --surface: #30231d;
+  --ink: #faefe8;
+  --muted: #cdb4a6;
+  --line: #4b372d;
+  --accent: #ffc6a6;
+  --hero: #432f26;
+  --brand: #fbb490;
+  --field: #251b17;
+}
+
+[data-palette="sky"] {
+  --page: #f6fbff;
+  --surface: #e0effb;
+  --ink: #172c40;
+  --muted: #4b6075;
+  --line: #c3dcf0;
+  --accent: #22608f;
+  --hero: #cbe4f8;
+  --brand: #93c5ec;
+  --field: #ffffff;
+}
+
+.dark[data-palette="sky"] {
+  --page: #10171e;
+  --surface: #1c2833;
+  --ink: #eaf3fa;
+  --muted: #a9bccc;
+  --line: #2e4152;
+  --accent: #aed6f5;
+  --hero: #20384c;
+  --brand: #93c5ec;
+  --field: #151e27;
+}
+
+[data-palette="rose"] {
+  --page: #fff8fa;
+  --surface: #fbe4eb;
+  --ink: #3d1c29;
+  --muted: #755060;
+  --line: #f2ccd8;
+  --accent: #a03560;
+  --hero: #fbd3df;
+  --brand: #f2a3bb;
+  --field: #ffffff;
+}
+
+.dark[data-palette="rose"] {
+  --page: #1e1317;
+  --surface: #312028;
+  --ink: #faedf1;
+  --muted: #cfb0bb;
+  --line: #4d333e;
+  --accent: #f9bdd0;
+  --hero: #452a36;
+  --brand: #f2a3bb;
+  --field: #26191e;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4rem;
+    scrollbar-color: var(--brand) var(--page);
+  }
+
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@layer components {
+  .count {
+    counter-reset: n var(--n);
+  }
+
+  .count::after {
+    content: counter(n);
+  }
+
+  .float-shadow {
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 20px 45px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  /* En oscuro, una sombra del color de acento (claro) parecería un brillo */
+  .dark .float-shadow {
+    box-shadow: 0 0 0 1px var(--line), 0 18px 36px -14px rgb(0 0 0 / 0.6);
+  }
+
+  /* Ilustraciones: cada pieza gira o se mueve sobre su propio centro */
+  svg [class*="a-"] {
+    transform-box: fill-box;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .floating,
+    .a-bob {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Las secciones aparecen al llegar a ellas, sin JavaScript */
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+    }
+
+    .count {
+      animation: count 1.6s ease-out;
+    }
+
+    .a-spin {
+      transform-origin: center;
+      animation: spin 12s linear infinite;
+    }
+
+    .a-spin-reverse {
+      transform-origin: center;
+      animation: spin 9s linear infinite reverse;
+    }
+
+    .a-spin-slow {
+      animation: spin 60s linear infinite;
+    }
+
+    .a-draw {
+      transform-origin: left;
+      animation: draw 5s ease-in-out infinite;
+    }
+
+    .a-pop {
+      transform-origin: center;
+      animation: pop 3s ease-in-out infinite;
+    }
+
+    .a-blink {
+      transform-origin: center;
+      animation: blink 4s ease-in-out infinite;
+    }
+
+    .a-swing {
+      transform-origin: top;
+      animation: swing 2.5s ease-in-out infinite;
+    }
+
+    .a-fly {
+      animation: fly 4s ease-in-out infinite;
+    }
+
+    .a-trail {
+      animation: trail 1.5s linear infinite;
+    }
+
+    /* Quieto al usarlo, para que sea fácil acertar el clic */
+    .floating:hover,
+    .floating:focus-within {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes count {
+    from {
+      --n: 0;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes draw {
+    0%,
+    100% {
+      transform: scaleX(0.15);
+    }
+    35%,
+    80% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes pop {
+    50% {
+      transform: scale(1.18);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    92%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  @keyframes swing {
+    0%,
+    100% {
+      transform: rotate(-14deg);
+    }
+    50% {
+      transform: rotate(14deg);
+    }
+  }
+
+  @keyframes fly {
+    50% {
+      transform: translate(5px, -8px) rotate(-4deg);
+    }
+  }
+
+  @keyframes trail {
+    to {
+      stroke-dashoffset: -11;
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .photo-tint {
+    background: var(--brand);
+    mix-blend-mode: multiply;
+    opacity: 0.75;
+    mask-image: radial-gradient(ellipse 48% 62% at 46% 44%, transparent 62%, #000 130%);
+  }
+
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+}
