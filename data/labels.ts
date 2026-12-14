@@ -4,6 +4,7 @@ export const headings = {
   es: {
     summary: "Perfil profesional",
     experience: "Experiencia",
+    competencies: "Competencias",
     skills: "Otras habilidades",
     education: "Educación",
     educationAndLanguages: "Educación e idiomas",
@@ -34,6 +35,7 @@ export const headings = {
   en: {
     summary: "Professional summary",
     experience: "Experience",
+    competencies: "Competencies",
     skills: "Additional skills",
     education: "Education",
     educationAndLanguages: "Education and languages",

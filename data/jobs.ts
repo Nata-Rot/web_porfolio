@@ -10,6 +10,8 @@ export interface Job {
   end?: string;
   location: string;
   mode: Text;
+  /** Resumen para el PDF, que va en una sola hoja; la web muestra todas las tareas */
+  brief: Text;
   tasks: Record<Lang, string[]>;
   stack: Text;
   /** Marcas para las que se hicieron proyectos en ese empleo */
@@ -23,6 +25,10 @@ export const jobs: Job[] = [
     start: "2023-08",
     location: "Bogotá, Colombia",
     mode: { es: "Jornada completa · Híbrido", en: "Full-time · Hybrid" },
+    brief: {
+      es: "Desarrollo de sistemas financieros de frontend y backend, autenticación de accesos, automatización de integraciones entre aplicaciones internas y externas, y administración de servidores en Azure y AWS.",
+      en: "Frontend and backend development of financial systems, access authentication, automated integrations between internal and external applications, and Azure and AWS server management.",
+    },
     tasks: {
       es: [
         "Desarrollo y mantenimiento de sistemas administrativos y de cara al cliente en el sector financiero, cubriendo el ciclo completo de frontend y backend.",
@@ -63,6 +69,10 @@ export const jobs: Job[] = [
     end: "2023-08",
     location: "Bogotá, Colombia",
     mode: { es: "Jornada completa · Remoto", en: "Full-time · Remote" },
+    brief: {
+      es: "Desarrollo de sitios y aplicaciones web, campañas digitales y plantillas de correo para clientes nacionales e internacionales, y migración de sitios existentes.",
+      en: "Websites, web applications, digital campaigns, and email templates for local and international clients, plus migration of existing sites.",
+    },
     tasks: {
       es: [
         "Desarrollo frontend enfocado en marketing digital: sitios web, aplicaciones web nuevas y piezas digitales para clientes nacionales e internacionales.",
@@ -91,6 +101,10 @@ export const jobs: Job[] = [
     end: "2022-04",
     location: "Colombia",
     mode: { es: "Jornada completa · Híbrido", en: "Full-time · Hybrid" },
+    brief: {
+      es: "Automatización de procesos con inteligencia artificial y RPA, integración de APIs y datos de distintas fuentes, y diseño de la base de datos.",
+      en: "Process automation with artificial intelligence and RPA, integration of APIs and data from different sources, and database design.",
+    },
     tasks: {
       es: [
         "Automatización de procesos empresariales con inteligencia artificial y RPA, diseñando flujos que redujeron tareas operativas manuales y repetitivas.",
@@ -116,6 +130,10 @@ export const jobs: Job[] = [
     end: "2021-11",
     location: "Colombia",
     mode: { es: "Jornada completa · Remoto", en: "Full-time · Remote" },
+    brief: {
+      es: "Desarrollo de sitios web, campañas publicitarias y tiendas en línea para agencias de publicidad, en conjunto con el equipo creativo.",
+      en: "Websites, advertising campaigns, and online stores for advertising agencies, working with the creative team.",
+    },
     tasks: {
       es: [
         "Desarrollo de sitios web y contenido digital para agencias de publicidad: campañas publicitarias y plantillas de correo.",

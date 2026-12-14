@@ -16,3 +16,17 @@ export const skillGroups: { title: Text; skills: Text[] }[] = [
   { title: { es: "Nube", en: "Cloud" }, skills: [{ es: "Servidores Azure y AWS", en: "Azure and AWS servers" }, same("Azure DevOps Server")] },
   { title: { es: "Herramientas", en: "Tools" }, skills: ["CI/CD", "Visual Studio", "Postman", "Swagger"].map(same) },
 ];
+
+/** Nivel de dominio (0 a 100) de las barras del PDF, tomado de la hoja de vida anterior. */
+export const competencies: { skills: string[]; level: number }[] = [
+  { skills: [".NET", "C#"], level: 88 },
+  { skills: ["Python"], level: 84 },
+  { skills: ["Java"], level: 68 },
+  { skills: ["SQL", "MySQL"], level: 83 },
+  { skills: ["Azure", "AWS"], level: 92 },
+  { skills: ["Scrum"], level: 93 },
+  { skills: ["Angular", "React", "JavaScript"], level: 83 },
+  { skills: ["CI/CD", "Git", "Docker"], level: 86 },
+  { skills: ["REST APIs"], level: 92 },
+  { skills: ["PHP", "Next.js"], level: 75 },
+];
